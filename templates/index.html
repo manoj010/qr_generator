@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>QR Code Generator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            width: 350px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        input, button {
+            width: 80%;
+            padding: 10px;
+            margin-top: 10px;
+        }
+        img {
+            margin-top: 20px;
+            width: 200px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>🔳 QR Code Generator</h2>
+
+    <form method="POST">
+        <input type="url" name="link" placeholder="Enter URL" required>
+        <input type="text" name="name" placeholder="File name (optional)">
+        <button type="submit">Generate QR</button>
+    </form>
+
+    {% if qr_image %}
+        <img src="{{ url_for('static', filename='qr/' + qr_image) }}" alt="QR Code">
+        <p>
+            <a href="{{ url_for('static', filename='qr/' + qr_image) }}" download>
+                ⬇️ Download QR
+            </a>
+        </p>
+    {% endif %}
+</div>
+
+</body>
+</html>
